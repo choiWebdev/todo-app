@@ -1,0 +1,19 @@
+.TodoTemplate {
+  width: 100%;
+  max-width: 512px;
+  margin: 0 auto;
+  border-radius: 4px;
+  overflow: hidden;
+  .app-title {
+    background: #22b8cf;
+    color: #fff;
+    height: 4rem;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .content {
+    background: #fff;
+  }
+}

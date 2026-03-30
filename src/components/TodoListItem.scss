@@ -1,0 +1,5 @@
+.TodoListItem {display: flex; align-items: center; gap: 1rem; padding: 0 1rem; height: 3rem;}
+.TodoListItem + .TodoListItem {border-top: 1px solid #ebebeb;}
+.TodoListItem .checkbox svg,
+.TodoListItem .remove svg {display: block; cursor: pointer;}
+.TodoListItem p {flex: 1;}
