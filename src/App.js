@@ -1,38 +1,57 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import './App.css';
 import TodoInsert from './components/TodoInsert';
 import TodoList from './components/TodoList';
 import TodoTemplate from './components/TodoTemplate';
 
 function App() {
-  const [todos, setTodos] = useState(() => {
-    const stored = localStorage.getItem('todos');
-    return stored ?
-      JSON.parse(stored)
-      : [
-        {id: 0, text: '', isDone: false},
-      ];
-  });
+  const [todos, setTodos] = useState([
+    {
+      id: 1,
+      text: '리액트의 기초 알아보기',
+      checked: true,
+    },
+    {
+      id: 2,
+      text: '컴포넌트 스타일링해 보기',
+      checked: true,
+    },
+    {
+      id: 3,
+      text: '일정 관리 앱 만들어 보기',
+      checked: false,
+    },
+  ]);
 
-  useEffect(() => {
-    localStorage.setItem('todos', JSON.stringify(todos));
+  // 고윳값을오 사용될 id
+  // ref를 사용하여 변수 담기
+  const nextId = useRef(4);
+
+  const onInsert = useCallback(text =>{
+    const todo = {
+      id: nextId.current,
+      text,
+      checked: false,
+    };
+    setTodos(todos.concat(todo));
+    nextId.current += 1; // nextId 1씩 더하기
   }, [todos]);
 
-  const onToggle = (id) => {
-    setTodos(prev =>
-      prev.map(todo =>
-        todo.id === id
-        ? {...todo, isDone: !todo.isDone}
-        : todo
-      )
-    );
-  };
+  const onRemove = useCallback(id => {
+    setTodos(todos.filter(todo => todo.id !== id));
+  }, [todos]);
+
+  const onToggle = useCallback(id => {
+    setTodos(todos.map(todo => 
+      todo.id === id ? {...todo, checked: !todo.checked} : todo,
+    ))
+  }, [todos]);
 
   return (
     <div className="App">
       <TodoTemplate>
-        <TodoList todos={todos} setTodos={setTodos} onToggle={onToggle} />
-        <TodoInsert todos={todos} setTodos={setTodos} />
+        <TodoInsert onInsert={onInsert} />
+        <TodoList todos={todos} onRemove={onRemove} onToggle={onToggle} />
       </TodoTemplate>
     </div>
   );

@@ -1,38 +1,31 @@
-import React, { useState } from 'react';
+import { useCallback, useState } from 'react';
+import {MdAdd} from 'react-icons/md';
 import './TodoInsert.scss';
-import { MdAdd } from 'react-icons/md';
 
-function TodoInsert({todos, setTodos}) {
-  const [todoId, setTodoId] = useState(todos.length);
+function TodoInsert({onInsert}) {
   const [value, setValue] = useState('');
 
-  const onChange = e => {
+  const onChange = useCallback(e => {
     setValue(e.target.value);
-  };
+  }, []);
 
-  const onInsert = () => {
-    const nextId = todoId + 1;
-    setTodos(
-      todos.concat(
-        {
-          id: nextId,
-          text: value,
-          isDone: false,
-        }
-      )
-    );
-    setTodoId(nextId);
-    setValue('');
-  };
+  const onSubmit = useCallback(e => {
+    onInsert(value);
+    setValue(''); // value 값 초기화
+
+    // submit 이벤트 브라우저에서 새로고침을 발생시킨다.
+    // 이를 방지하기 위해 이 함수를 호출
+    e.preventDefault();
+  }, [onInsert, value]);
 
   return (
-    <div className="TodoInsert">
-      <input type="text" name="todoText" value={value} placeholder="할 일을 입력하세요" onChange={onChange} />
-      <button type="button" onClick={onInsert}>
+    <form className="TodoInsert" onSubmit={onSubmit}>
+      <input placeholder="할 일을 입력하세요" value={value} onChange={onChange} />
+      <button type="submit">
         <MdAdd />
       </button>
-    </div>
+    </form>
   );
-}
+};
 
 export default TodoInsert;
